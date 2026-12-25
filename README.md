@@ -13,3 +13,10 @@ This is a set of two program with common code:
 
 ## Implementation
 Open `Spherical.xcworkspace` in Xcode. Select the project to compile in the scheme.
+
+## Sample
+The video below shows `SphericalMobile` displaying a panorama it had generated.
+
+https://github.com/user-attachments/assets/755239ef-8c2d-483d-999f-6098bcdbba34
+
+

@@ -1,4 +1,3 @@
-import SphericalCommon
 import SwiftUI
 
 /// The menu bar items for opening and looking at images.
@@ -19,20 +18,29 @@ struct ViewerCommands: Commands {
         }
         CommandGroup(before: .toolbar) {
             Button("Zoom In", systemImage: "plus.magnifyingglass") {
-                model.sphere.zoom(by: ViewerModel.zoomStep)
+                model.zoom(by: ViewerModel.zoomStep)
             }
             .keyboardShortcut("+")
             .disabled(model.image == nil)
             Button("Zoom Out", systemImage: "minus.magnifyingglass") {
-                model.sphere.zoom(by: 1 / ViewerModel.zoomStep)
+                model.zoom(by: 1 / ViewerModel.zoomStep)
             }
             .keyboardShortcut("-")
             .disabled(model.image == nil)
             Button("Reset View", systemImage: "scope") {
-                model.sphere.reset()
+                model.resetView()
             }
             .keyboardShortcut("0")
             .disabled(model.image == nil)
+            Divider()
+            ForEach(ViewMode.allCases.enumerated(), id: \.element) {
+                index, mode in
+                Button(mode.title) { model.mode = mode }
+                    .keyboardShortcut(KeyEquivalent(
+                        Character(String(index + 1))
+                    ))
+                    .disabled(model.image == nil)
+            }
             Divider()
         }
     }

@@ -1,3 +1,4 @@
+import CoreGraphics
 import SphericalCommon
 import Testing
 @testable import SphericalDesk
@@ -10,5 +11,16 @@ struct ViewerModelTests {
         #expect(model.errorMessage == failure.errorDescription)
         #expect(model.image == nil)
         #expect(!model.isOpening)
+    }
+
+    @Test func zoomGoesToTheViewShowing() {
+        let model = ViewerModel()
+        let distance = model.sphere.camera.distance
+        model.mode = .flat
+        model.zoom(by: 2)
+        #expect(model.flat.zoom == 2)
+        #expect(model.sphere.camera.distance == distance)
+        model.mode = .inside
+        #expect(model.sphere.camera.viewpoint == .inside)
     }
 }

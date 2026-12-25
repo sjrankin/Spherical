@@ -70,12 +70,19 @@ struct ViewerView: View {
     @ViewBuilder
     private var content: some View {
         if let image = model.image {
-            SphereSceneView(controller: model.sphere, content: image) {
-                model.errorMessage = $0.localizedDescription
+            Group {
+                if model.mode == .flat {
+                    FlatImageView(model: model, content: image)
+                } else {
+                    SphereSceneView(controller: model.sphere,
+                                    content: image) {
+                        model.errorMessage = $0.localizedDescription
+                    }
+                }
             }
-            .modifier(ScrollZoom(controller: model.sphere))
-                // A new image gets a new scene.
-                .id(image.id)
+            .modifier(ScrollZoom(zoom: model.zoom))
+            // A new image gets a new scene.
+            .id(image.id)
         } else {
             ContentUnavailableView {
                 Label("No Image", systemImage: "globe")

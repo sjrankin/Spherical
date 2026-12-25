@@ -16,6 +16,15 @@ final class ViewerModel {
     private(set) var name: String?
     private(set) var isOpening = false
     var sphere = SphereController()
+    var flat = FlatCamera()
+    var mode = ViewMode.outside {
+        didSet {
+            sphere.stopGliding()
+            if let viewpoint = mode.viewpoint {
+                sphere.camera.viewpoint = viewpoint
+            }
+        }
+    }
     var isPickingFile = false
     var isPickingPhoto = false
     var errorMessage: String?
@@ -46,7 +55,7 @@ final class ViewerModel {
         do {
             let decoded = try await decode()
             guard request == latestRequest else { return }
-            sphere.reset()
+            resetView()
             image = decoded
             self.name = name
         } catch {
@@ -54,5 +63,20 @@ final class ViewerModel {
             errorMessage = error.localizedDescription
         }
         isOpening = false
+    }
+
+    /// Zooms whichever view is showing.
+    func zoom(by magnification: CGFloat) {
+        if mode == .flat {
+            flat.zoom(by: magnification)
+        } else {
+            sphere.zoom(by: magnification)
+        }
+    }
+
+    /// Returns the sphere and the flat image to how they started.
+    func resetView() {
+        sphere.reset()
+        flat = FlatCamera()
     }
 }

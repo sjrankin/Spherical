@@ -1,12 +1,11 @@
 import AppKit
-import SphericalCommon
 import SwiftUI
 
 /// Zooms with a mouse wheel or a two-finger scroll while the pointer is over
 /// the view. SwiftUI has no gesture for scrolling, so this watches AppKit's
 /// events.
 struct ScrollZoom: ViewModifier {
-    let controller: SphereController
+    let zoom: (CGFloat) -> Void
 
     @State private var isHovering = false
     @State private var monitor: Any?
@@ -21,7 +20,7 @@ struct ScrollZoom: ViewModifier {
                     guard isHovering else { return event }
                     // A wheel reports a few lines, a trackpad many points.
                     let speed = event.hasPreciseScrollingDeltas ? 0.005 : 0.05
-                    controller.zoom(by: exp(event.scrollingDeltaY * speed))
+                    zoom(exp(event.scrollingDeltaY * speed))
                     return nil
                 }
             }

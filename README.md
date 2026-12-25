@@ -20,7 +20,7 @@ Video that shows SphericalDesk loading an image created by Spherical and display
 
 https://github.com/user-attachments/assets/469711e7-e02b-482a-b84a-340b3b0d6725
 
-This video shows SphericalDesk loading a single, non-360° image and displaying it with the sphere.
+The next video shows SphericalDesk loading a single, non-360° image and displaying it with the sphere.
 
 https://github.com/user-attachments/assets/dcf44003-3bcf-4280-8e7e-9c39234acb6b
 

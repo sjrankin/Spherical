@@ -1,0 +1,21 @@
+# Build output
+build/
+DerivedData/
+.build/
+
+# Per-user Xcode state
+xcuserdata/
+*.xcuserstate
+*.moved-aside
+*.xccheckout
+*.xcscmblueprint
+
+# Archives and symbols
+*.ipa
+*.dSYM
+*.dSYM.zip
+timeline.xctimeline
+playground.xcworkspace
+
+# macOS
+.DS_Store

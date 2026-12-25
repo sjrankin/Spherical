@@ -1,2 +1,13 @@
 # SphericalDesk
+Stuart Rankin\
+December 2026
+
+## Summary
 macOS app to display images on a 3D sphere. Intended to be used for displaying iOS Spherical images.
+
+SphericalDesk does not have any image recording functionality - it is intended solely as a way to view 360° images. Additionally SphericalDesk will display 360° images from any source. SphericalDesk can also display non-360° images but the size of the image as projected onto the sphere will not necessarily be correct.
+
+## Example
+For the example videos below, this image was captured by the iOS Spherical app. (The sample image was converted from .png to .jpg due to the large size of the .png file.)
+
+<img src="Images/SphericalSample.png" alt="Image used to test Spherical Desk." width="1024">
